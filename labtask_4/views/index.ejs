@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 4 - Products</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h1>Products</h1>
+
+    <div id="productList" class="product-list"></div>
+
+    <script>
+        fetch("/api/products")
+            .then(function(response) {
+                if (!response.ok) {
+                    throw new Error("Failed to load products");
+                }
+                return response.json();
+            })
+            .then(function(products) {
+                const list = document.getElementById("productList");
+
+                list.innerHTML = products.map(function(product) {
+                    return `
+                        <div class="product-card">
+                            <img src="/${product.image}" alt="${product.name}">
+                            <h3>${product.name}</h3>
+                            <p>USD ${product.price}</p>
+                        </div>
+                    `;
+                }).join("");
+            })
+            .catch(function(error) {
+                console.error(error);
+                document.getElementById("productList").textContent =
+                    "Could not load products.";
+            });
+    </script>
+
+</body>
+</html>
