@@ -84,15 +84,15 @@ const jewelryProducts = document.getElementById("jewelryProducts");
 const bookProducts = document.getElementById("bookProducts");
 
 
-// Load products from JSON
+// Load products from MongoDB through Express API
 if (artProducts) {
 
-    fetch("products.json")
+    fetch("http://localhost:5000/api/products")
 
         .then(function(response) {
 
             if (!response.ok) {
-                throw new Error("Products file not found");
+                throw new Error("Products API failed");
             }
 
             return response.json();
@@ -110,7 +110,6 @@ if (artProducts) {
 
                 card.classList.add("gallery");
                 card.classList.add("cat-" + product.category);
-
 
                 // Product HTML
                 card.innerHTML = `
@@ -135,7 +134,6 @@ if (artProducts) {
                     </button>
                 `;
 
-
                 // Select category container
                 let categoryContainer;
 
@@ -151,13 +149,13 @@ if (artProducts) {
                     categoryContainer = bookProducts;
                 }
 
-
                 // Add product to its category
                 if (categoryContainer) {
                     categoryContainer.appendChild(card);
                 }
 
             });
+
             searchProducts();
         })
 
@@ -165,7 +163,9 @@ if (artProducts) {
 
             console.error("Error loading products:", error);
 
-        });}
+        });
+}
+
 
 
 
@@ -605,5 +605,5 @@ function renderCart() {
 
     }
 
-
 }
+
