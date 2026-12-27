@@ -64,6 +64,7 @@ function addToCart(product, quantity) {
         // Add new product
         cart.push({
             id: product.id,
+            productId: product.productId,
             name: product.name,
             price: product.price,
             image: product.image,
@@ -197,6 +198,7 @@ if (artProducts) {
 
                 addToCart({
                     id: String(product.id),
+                     productId: product._id,
                     name: product.name,
                     price: product.price,
                     image: product.image
@@ -488,7 +490,7 @@ function renderCart() {
     // Checkout form validation
     if (checkoutForm) {
 
-        checkoutForm.addEventListener("submit", function(event) {
+        checkoutForm.addEventListener("submit",async function(event) {
 
             // Prevent form submission initially
             event.preventDefault();
@@ -595,15 +597,134 @@ function renderCart() {
             }
 
 
-            // Show success message
-            checkoutMessage.textContent =
-                "Your checkout details are valid!";
+           // Place order through backend API
+const token = localStorage.getItem("token");
 
-            checkoutMessage.style.color = "green";
+if (!token) {
+    checkoutMessage.textContent = "Please login before placing an order.";
+    checkoutMessage.style.color = "red";
+    return;
+}
+
+try {
+    const response = await fetch("http://localhost:5000/api/orders", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+            items: cart.map(function(item) {
+                return {
+                    productId: item.productId,
+                    quantity: item.quantity
+                };
+            })
+        })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        checkoutMessage.textContent = data.message || "Order failed!";
+        checkoutMessage.style.color = "red";
+        return;
+    }
+
+    checkoutMessage.textContent = "Order placed successfully!";
+    checkoutMessage.style.color = "green";
+
+    cart = [];
+    saveCart();
+    renderCart();
+    checkoutForm.reset();
+
+} catch (error) {
+    checkoutMessage.textContent = "Server connection failed!";
+    checkoutMessage.style.color = "red";
+}
 
         });
 
     }
 
 }
+// Register API
+const registerForm = document.getElementById("registerForm");
 
+if (registerForm) {
+    registerForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("registerName").value.trim();
+        const email = document.getElementById("registerEmail").value.trim();
+        const password = document.getElementById("registerPassword").value;
+        const message = document.getElementById("registerMessage");
+
+        try {
+            const response = await fetch("http://localhost:5000/api/auth/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ name, email, password })
+            });
+
+            const data = await response.json();
+
+            message.textContent = data.message;
+
+            if (response.ok) {
+                message.style.color = "green";
+                registerForm.reset();
+            } else {
+                message.style.color = "red";
+            }
+
+        } catch (error) {
+            message.textContent = "Server connection failed!";
+            message.style.color = "red";
+        }
+    });
+}
+
+
+// Login API
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const message = document.getElementById("loginMessage");
+
+        try {
+            const response = await fetch("http://localhost:5000/api/auth/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                localStorage.setItem("token", data.token);
+                message.textContent = "Login successful!";
+                message.style.color = "green";
+
+                window.location.href = "index.html";
+            } else {
+                message.textContent = data.message;
+                message.style.color = "red";
+            }
+
+        } catch (error) {
+            message.textContent = "Server connection failed!";
+            message.style.color = "red";
+        }
+    });
+}
