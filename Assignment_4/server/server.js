@@ -1,6 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
+const logger = require("./middleware/logger");
+const orderRoutes = require("./routes/orderRoutes");
 
 const connectDB = require("./config/db");
 
@@ -8,6 +10,8 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(logger);
+app.use("/api/orders", orderRoutes);
 const productRoutes = require("./routes/productRoutes");
 
 app.use("/api/products", productRoutes);
