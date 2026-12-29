@@ -1189,3 +1189,30 @@ footer .box li:hover{
         max-width: 100%;
     }
 }
+
+/* FLASH MESSAGES */
+
+.flash-message {
+    width: 90%;
+    max-width: 1200px;
+    margin: 15px auto;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.success-message {
+    background-color: #e8f5e9;
+    color: #276738;
+    border: 1px solid #b7dfbf;
+}
+
+.error-message {
+    background-color: #fdeaea;
+    color: #a52a2a;
+    border: 1px solid #f2bcbc;
+}
