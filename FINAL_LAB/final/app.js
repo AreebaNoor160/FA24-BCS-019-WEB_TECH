@@ -35,7 +35,21 @@ app.use(session({
 // FLASH MESSAGES
 app.use(flash());
 
+app.use((req, res, next) => {
+    const cart = req.session.cart || [];
 
+    res.locals.cartCount = cart.reduce(
+        (total, item) => total + item.qty,
+        0
+    );
+
+    res.locals.flash = {
+        success: req.flash("success"),
+        error: req.flash("error")
+    };
+
+    next();
+});
 // REQUEST LOGGER MIDDLEWARE
 app.use((req, res, next) => {
 
@@ -55,23 +69,7 @@ app.use((req, res, next) => {
 });
 
 
-// CUSTOM CART AND FLASH MIDDLEWARE
-app.use((req, res, next) => {
 
-    const cart = req.session.cart || [];
-
-    res.locals.cartCount = cart.reduce(
-        (total, item) => total + item.qty,
-        0
-    );
-
-    res.locals.flash = {
-        success: req.flash("success"),
-        error: req.flash("error")
-    };
-
-    next();
-});
 
 
 // STATIC FILES
