@@ -133,11 +133,11 @@
                     <div class="order-form">
 
                         <p>
-                            **Category:** <%= product.category %>
+                            <strong>Category:</strong> <%= product.category %>
                         </p>
 
                         <p>
-                            **Available Stock:** <%= product.stock %>
+                            <strong>Available Stock:</strong> <%= product.stock %>
                         </p>
 
                         <!-- ADD TO CART FORM -->
@@ -152,12 +152,12 @@
 
                             <select
                                 id="quantity"
-                                name="quantity"
+                                name="qty"
                                 required
                                 <%= product.stock <= 0 ? 'disabled' : '' %>
                             >
 
-                                <% 
+                                <%
                                     const maxQuantity = Math.min(product.stock, 7);
                                 %>
 

@@ -4,27 +4,57 @@ const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const path = require("path");
 const Product = require("./models/Product");
+const session = require("express-session");
+const flash = require("connect-flash");
+const cartRoutes = require("./routes/cart");
 
 dotenv.config();
 
 const app = express();
 
-// Middleware
+
+// Basic middleware
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Temporary default values for EJS partials
+// Session configuration
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: "lax",
+        maxAge: 60 * 60 * 1000
+    }
+}));
+
+// Flash messages
+app.use(flash());
+
+// Cart count and flash messages
 app.use((req, res, next) => {
-    res.locals.cartCount = 0;
+
+    const cart = req.session.cart || [];
+
+    res.locals.cartCount = cart.reduce(
+        (total, item) => total + item.qty, 0
+    );
+
     res.locals.flash = {
-        success: [],
-        error: []
+        success: req.flash("success"),
+        error: req.flash("error")
     };
+
     next();
 });
 
+// Cart routes
+app.use("/cart", cartRoutes);
+
 // Static files
 app.use(express.static(path.join(__dirname, "public")));
+
 
 // EJS setup
 app.set("view engine", "ejs");
