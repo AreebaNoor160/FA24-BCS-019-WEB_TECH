@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.name %> | Etsy</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include('partials/header') %>
+
+    <main>
+        <div class="prod">
+
+            <!-- LEFT SIDE: PRODUCT IMAGE AND REVIEWS -->
+            <div class="pro1">
+
+                <img
+                    src="/images/<%= product.image %>"
+                    alt="<%= product.name %>"
+                >
+
+                <section class="reviews">
+
+                    <h2>Reviews for this item</h2>
+
+                    <p class="review-summary">
+                        What buyers say, summarised by AI:
+                        <span>✓ Love it</span>
+                        <span>✓ Perfect gift</span>
+                        <span>✓ Looks great</span>
+                        <span>✓ As described</span>
+                        <span>✓ Great quality</span>
+                    </p>
+
+                    <div class="rating-overview">
+
+                        <div class="overall-rating">
+                            <strong>4.8</strong>
+                            <span class="big-star">★</span>
+                            <small>Item average<br>(44 reviews)</small>
+                        </div>
+
+                        <div class="rating-score">
+                            <strong>4.9</strong>
+                            <span>Item quality</span>
+                        </div>
+
+                        <div class="rating-score">
+                            <strong>4.9</strong>
+                            <span>Delivery</span>
+                        </div>
+
+                        <div class="rating-score">
+                            <strong>5.0</strong>
+                            <span>Customer service</span>
+                        </div>
+
+                    </div>
+
+                    <div class="review-list">
+
+                        <article class="review">
+                            <div class="review-heading">
+                                <span class="stars">★★★★★</span>
+                                <strong>5</strong>
+                                <span class="this-item">This item</span>
+                                <span class="reviewer">Lauren · 20 Oct, 2026</span>
+                            </div>
+
+                            <p>
+                                Bridesmaids gifts - items were packaged
+                                nicely and as described!
+                            </p>
+                        </article>
+
+                        <article class="review">
+                            <div class="review-heading">
+                                <span class="stars">★★★★★</span>
+                                <strong>5</strong>
+                                <span class="this-item">This item</span>
+                                <span class="reviewer">Rachael · 04 Oct, 2026</span>
+                            </div>
+
+                            <p>
+                                Love, exactly like the photos and my
+                                friends loved their gift.
+                            </p>
+                        </article>
+
+                        <article class="review">
+                            <div class="review-heading">
+                                <span class="stars">★★★★★</span>
+                                <strong>5</strong>
+                                <span class="this-item">This item</span>
+                                <span class="reviewer">TJ · 04 Oct, 2026</span>
+                            </div>
+
+                            <p>
+                                Fantastic product. Meet my expectations
+                                and my friends loved them!
+                            </p>
+                        </article>
+
+                    </div>
+
+                </section>
+            </div>
+
+
+            <!-- RIGHT SIDE: PRODUCT INFORMATION -->
+            <div class="pro2">
+
+                <h2>
+                    Price: Rs. <%= Number(product.price).toFixed(2) %>
+                </h2>
+
+                <h3>Special offer</h3>
+
+                <p class="product-description">
+                    <%= product.description %>
+                </p>
+
+                <div class="pro3">
+
+                    <h5>By Etsy Handmade</h5>
+
+                    <h6>Unique handmade product</h6>
+
+                    <div class="order-form">
+
+                        <p>
+                            **Category:** <%= product.category %>
+                        </p>
+
+                        <p>
+                            **Available Stock:** <%= product.stock %>
+                        </p>
+
+                        <!-- ADD TO CART FORM -->
+                        <form
+                            action="/cart/add/<%= product._id %>"
+                            method="POST"
+                        >
+
+                            <label for="quantity">
+                                Quantity
+                            </label>
+
+                            <select
+                                id="quantity"
+                                name="quantity"
+                                required
+                                <%= product.stock <= 0 ? 'disabled' : '' %>
+                            >
+
+                                <% 
+                                    const maxQuantity = Math.min(product.stock, 7);
+                                %>
+
+                                <% for (let i = 1; i <= maxQuantity; i++) { %>
+
+                                    <option value="<%= i %>">
+                                        <%= i %>
+                                    </option>
+
+                                <% } %>
+
+                            </select>
+
+                            <% if (product.stock > 0) { %>
+
+                                <button
+                                    type="submit"
+                                    class="basket-button"
+                                >
+                                    Add to cart
+                                </button>
+
+                            <% } else { %>
+
+                                <button
+                                    type="button"
+                                    class="basket-button"
+                                    disabled
+                                >
+                                    Out of Stock
+                                </button>
+
+                            <% } %>
+
+                        </form>
+
+                    </div>
+                </div>
+
+
+                <!-- PRODUCT DETAILS -->
+                <section class="product-info-panels">
+
+                    <details open>
+
+                        <summary>Item details</summary>
+
+                        <h3>Highlights</h3>
+
+                        <p class="highlight">
+                            ✋ Unique handmade product
+                        </p>
+
+                        <p class="panel-description">
+                            <%= product.description %>
+                        </p>
+
+                        <p>
+                            Category: <%= product.category %>
+                        </p>
+
+                        <p>
+                            Price: Rs. <%= Number(product.price).toFixed(2) %>
+                        </p>
+
+                    </details>
+
+
+                    <details open>
+
+                        <summary>
+                            Delivery and return policies
+                        </summary>
+
+                        <div class="policy-item">
+                            <span>▦</span>
+                            <p>
+                                Order today to get your product soon.
+                            </p>
+                        </div>
+
+                        <div class="policy-item">
+                            <span>↩</span>
+                            <p>
+                                Returns and exchanges accepted.
+                            </p>
+                        </div>
+
+                        <div class="policy-item">
+                            <span>▣</span>
+                            <p>
+                                Standard shipping charges apply.
+                            </p>
+                        </div>
+
+                    </details>
+
+                </section>
+
+            </div>
+
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>

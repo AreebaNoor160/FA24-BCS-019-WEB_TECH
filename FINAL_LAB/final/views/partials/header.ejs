@@ -1,0 +1,54 @@
+
+<header class="site-header">
+
+    <div class="top">
+
+        <h1 class="logo">Etsy</h1>
+
+        <div class="categories">
+            <span class="menu-icon">☰</span>
+            <span>Categories</span>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search for anything">
+
+            <button type="button" aria-label="Search">
+                🔍
+            </button>
+        </div>
+
+        <div class="user-actions">
+
+            <button type="button">Sign in</button>
+
+            <a href="#favorites" class="icon-link">♥</a>
+
+            <a href="/cart" class="icon-link">
+                🧺
+                <span class="cart-count"><%= cartCount || 0 %></span>
+            </a>
+
+        </div>
+
+    </div>
+
+    <nav>
+        <a href="/#ART_COLLECTION">ART COLLECTION</a>
+        <a href="/#JEWELARY">JEWELRY</a>
+        <a href="/#BOOKS">BOOKS</a>
+    </nav>
+
+</header>
+
+<% if (flash && flash.success && flash.success.length) { %>
+    <% flash.success.forEach(message => { %>
+        <p class="success-message"><%= message %></p>
+    <% }) %>
+<% } %>
+
+<% if (flash && flash.error && flash.error.length) { %>
+    <% flash.error.forEach(message => { %>
+        <p class="error-message"><%= message %></p>
+    <% }) %>
+<% } %>
