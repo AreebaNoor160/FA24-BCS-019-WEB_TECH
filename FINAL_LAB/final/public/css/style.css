@@ -1041,3 +1041,151 @@ footer .box li:hover{
         overflow-wrap: break-word;
     }
 }
+
+/* ==============================
+   SHOPPING CART PAGE
+============================== */
+
+.cart-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 25px;
+}
+
+.cart-container > h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+    color: #222;
+}
+
+/* Cart Product Row */
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 22px;
+    margin-bottom: 20px;
+    background-color: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+}
+
+.cart-item img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-details h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+    color: #222;
+}
+
+.cart-item-details p {
+    margin: 8px 0;
+    color: #555;
+}
+
+/* Quantity Input */
+
+.cart-item input[type="number"] {
+    width: 65px;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    text-align: center;
+}
+
+/* Buttons */
+
+.cart-item button,
+.cart-container button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: #222;
+    color: white;
+    margin: 5px;
+}
+
+.cart-item button:hover,
+.cart-container button:hover {
+    background-color: #444;
+}
+
+/* Cart Summary */
+
+.cart-summary {
+    max-width: 450px;
+    margin: 30px 0 30px auto;
+    padding: 25px;
+    background-color: #f8f6f3;
+    border-radius: 12px;
+}
+
+.cart-summary h3 {
+    margin: 15px 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.cart-summary h2 {
+    margin-top: 20px;
+    border-top: 1px solid #ddd;
+    padding-top: 18px;
+    font-size: 23px;
+}
+
+/* Empty Cart */
+
+.empty-cart {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.empty-cart h3 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.empty-cart a {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #222;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .cart-container {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cart-item img {
+        width: 100%;
+        height: 220px;
+    }
+
+    .cart-summary {
+        max-width: 100%;
+    }
+}
